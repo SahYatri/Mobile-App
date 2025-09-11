@@ -49,7 +49,8 @@ class _OccupancyScreenState extends State<OccupancyScreen>
   Future<void> _fetchBusData() async {
     try {
       final data = await ApiService.fetchOccupancyData();
-      data.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+      // Sort by timestamp to ensure the latest data is first
+      data.sort((a, b) => DateTime.parse(b.timestamp).compareTo(DateTime.parse(a.timestamp)));
 
       if (mounted) {
         setState(() {
@@ -128,7 +129,7 @@ class _OccupancyScreenState extends State<OccupancyScreen>
                   setState(() => _showAll = !_showAll);
                 } : null,
                 icon: Icon(_showAll ? Icons.expand_less : Icons.expand_more),
-                label: Text(_showAll ? "Show Less" : "Show More"),
+                label: Text(_showAll ? "Show More (${_busData.length - 1} buses)" : "Show All (${_busData.length} buses)"),
               ),
             ),
           ),
