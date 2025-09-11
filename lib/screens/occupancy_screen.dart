@@ -14,15 +14,21 @@ class OccupancyScreen extends StatefulWidget {
   _OccupancyScreenState createState() => _OccupancyScreenState();
 }
 
-class _OccupancyScreenState extends State<OccupancyScreen> {
+class _OccupancyScreenState extends State<OccupancyScreen>
+    with SingleTickerProviderStateMixin {
   List<BusOccupancy> _busData = [];
   bool _showAll = false;
   bool _loading = true;
   Timer? _refreshTimer;
+  late AnimationController _animationController;
 
   @override
   void initState() {
     super.initState();
+    _animationController = AnimationController(
+      duration: Duration(milliseconds: 300),
+      vsync: this,
+    );
     _fetchBusData();
     _startAutoRefresh();
   }
@@ -35,7 +41,8 @@ class _OccupancyScreenState extends State<OccupancyScreen> {
 
   @override
   void dispose() {
-    _refreshTimer?.cancel(); // cancel the timer when widget is disposed
+    _refreshTimer?.cancel();
+    _animationController.dispose();
     super.dispose();
   }
 
@@ -43,13 +50,22 @@ class _OccupancyScreenState extends State<OccupancyScreen> {
     try {
       final data = await ApiService.fetchOccupancyData();
       data.sort((a, b) => b.timestamp.compareTo(a.timestamp));
-      setState(() {
-        _busData = data;
-        _loading = false;
-      });
+
+      if (mounted) {
+        setState(() {
+          _busData = data;
+          _loading = false;
+        });
+
+        // Trigger animation for smooth updates
+        _animationController.reset();
+        _animationController.forward();
+      }
     } catch (e) {
       print("Error: $e");
-      setState(() => _loading = false);
+      if (mounted) {
+        setState(() => _loading = false);
+      }
     }
   }
 
@@ -62,22 +78,44 @@ class _OccupancyScreenState extends State<OccupancyScreen> {
         title: Text("SahYatri Live Bus Occupancy"),
         actions: [
           IconButton(
-            icon: Icon(widget.themeMode == ThemeMode.dark ? Icons.light_mode : Icons.dark_mode),
+            icon: Icon(widget.themeMode == ThemeMode.dark
+                ? Icons.light_mode
+                : Icons.dark_mode),
             onPressed: widget.toggleTheme,
           ),
         ],
       ),
       body: _loading
-          ? Center(child: CircularProgressIndicator())
+          ? Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircularProgressIndicator(),
+            SizedBox(height: 16),
+            Text('Loading bus occupancy data...'),
+          ],
+        ),
+      )
           : Column(
         children: [
           Expanded(
             child: RefreshIndicator(
               onRefresh: _fetchBusData,
-              child: ListView.builder(
-                padding: EdgeInsets.only(bottom: 70),
-                itemCount: visibleData.length,
-                itemBuilder: (context, index) => OccupancyCard(record: visibleData[index]),
+              child: AnimatedBuilder(
+                animation: _animationController,
+                builder: (context, child) {
+                  return FadeTransition(
+                    opacity: _animationController,
+                    child: ListView.builder(
+                      padding: EdgeInsets.only(bottom: 70),
+                      itemCount: visibleData.length,
+                      itemBuilder: (context, index) => OccupancyCard(
+                        key: ValueKey(visibleData[index].id),
+                        record: visibleData[index],
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
           ),
@@ -86,9 +124,9 @@ class _OccupancyScreenState extends State<OccupancyScreen> {
             padding: EdgeInsets.symmetric(vertical: 12),
             child: Center(
               child: TextButton.icon(
-                onPressed: () {
+                onPressed: _busData.length > 1 ? () {
                   setState(() => _showAll = !_showAll);
-                },
+                } : null,
                 icon: Icon(_showAll ? Icons.expand_less : Icons.expand_more),
                 label: Text(_showAll ? "Show Less" : "Show More"),
               ),
