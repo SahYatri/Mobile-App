@@ -262,35 +262,6 @@ Robust error management:
 
 ---
 
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-### Development Guidelines
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Follow Flutter/Dart style guidelines
-4. Write clear, descriptive commit messages
-5. Test on both Android and iOS if possible
-6. Update README.md if adding new features
-7. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-8. Push to the branch (`git push origin feature/AmazingFeature`)
-9. Open a Pull Request with detailed description
-
-### Areas for Contribution
-
-- Additional animation effects
-- More detailed bus information displays
-- Notification system for bus arrivals
-- Map integration for bus locations
-- Historical occupancy data visualization
-- Accessibility improvements
-- Localization/internationalization
-- Unit and integration tests
-
----
-
 ## 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).
@@ -302,58 +273,6 @@ This project is open source and available under the [MIT License](LICENSE).
 **Aman Verma**
 
 - GitHub: [@AmanVerma1067](https://github.com/AmanVerma1067)
-
----
-
-## 🙏 Acknowledgments
-
-- Flutter team for the amazing framework and animation APIs
-- Material Design for comprehensive UI/UX guidelines
-- timeago package creators for elegant relative time formatting
-- intl package for robust internationalization support
-- Open source community for inspiration and best practices
-- Contributors and testers who help improve the app
-
----
-
-## 🔮 Future Enhancements
-
-- Push notifications for bus arrival alerts
-- Historical occupancy trends and analytics
-- Favorite routes/buses functionality
-- Real-time GPS tracking on map
-- Predictive occupancy using ML
-- Multi-language support
-- Offline caching with local database
-- Social features (bus reviews, ratings)
-
----
-
-## 📞 Support
-
-For issues, questions, or suggestions:
-- Open an issue on [GitHub](https://github.com/AmanVerma1067/sahyatri_apk/issues)
-- Contact the developer through GitHub
-- Check existing issues before creating new ones
-
----
-
-## 📊 Version History
-
-### v2.0.0 (Current)
-- ✨ Added 4-tier granular color coding system
-- 📊 Implemented percentage display with overlay
-- ⏱️ Added relative timestamp formatting
-- 🎬 Enhanced with smooth progress bar animations
-- 📍 Support for additional bus details (route, destination, location)
-- 🎨 Improved visual hierarchy and information density
-- 🔧 Better error handling and loading states
-
-### v1.0.0
-- 🚀 Initial release with basic occupancy display
-- 🔄 API integration and auto-refresh
-- 🌗 Dark/light theme support
-- 📱 Pull-to-refresh functionality
 
 ---
 
