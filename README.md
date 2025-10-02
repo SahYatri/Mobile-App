@@ -38,11 +38,13 @@
 
 ## 📱 Screenshots
 
-<p align="center">
-  <img src="demo/screenshot1.jpeg" width="250" />
-  <img src="demo/screenshot2.jpeg" width="250" />
-  <img src="demo/screenshot3.jpeg" width="250" />
-</p>
+## 📸 Screenshots
+
+Experience the new interface with enhanced visual feedback:
+
+| Light Mode | Dark Mode | Detailed View |
+|------------|-----------|---------------|
+| ![Light](demo/screenshot1.jpeg) | ![Dark](demo/screenshot3.jpeg) | ![Details](demo/screenshot2.jpeg) |
 
 ---
 
